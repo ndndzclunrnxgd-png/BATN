@@ -1,0 +1,720 @@
+<!DOCTYPE html>  
+
+<html lang="bn">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>BATN</title>  
+    <style>  
+        /* ফন্ট: ছবির স্টাইল অনুযায়ী (Noto Serif Bengali) */
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;700&display=swap');  
+
+
+:root {
+--primary-color: #0081C9;
+--text-dark: #333;
+--bg-color: #fff;
+}
+
+/* ফন্ট ফ্যামিলি */
+body { font-family: 'Noto Serif Bengali', serif; margin: 0; background: var(--bg-color); color: var(--text-dark); overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+
+/* --- Animations --- /
+@keyframes slideDown { from { transform: translateY(-100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(0); opacity: 0; } to { transform: translateY(-100%); opacity: 0; } } / Adjusted to animate out */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideInUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+.anim-down { animation: slideDown 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+.anim-up { animation: slideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+.animate-fade { animation: fadeIn 0.5s ease-out; }
+
+/* --- Header --- */
+.top-header {
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 12px 15px;
+background: #fff;
+position: sticky;
+top: 0;
+z-index: 2000;
+box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+height: 60px;
+box-sizing: border-box;
+}
+.logo { height: 32px; }
+
+.header-icons {
+display: flex;
+align-items: center;
+gap: 20px;
+}
+
+/* SVG Icon Styles */
+.icon-btn {
+width: 24px;
+height: 24px;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+transition: transform 0.2s;
+}
+.icon-btn svg {
+width: 24px;
+height: 24px;
+fill: #000000;
+}
+.icon-btn:active { transform: scale(0.9); }
+
+/* --- Search Overlay --- */
+.search-panel {
+display: none;
+background: #fff;
+padding: 15px;
+border-bottom: 1px solid #ddd;
+position: fixed;
+top: 60px;
+left: 0;
+width: 100%;
+z-index: 1900;
+box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+box-sizing: border-box;
+transform-origin: top;
+}
+.search-box-wrapper {
+display: flex;
+align-items: center;
+background: #f1f1f1;
+border-radius: 8px;
+padding: 5px 15px;
+}
+.search-input {
+width: 100%;
+border: none;
+background: transparent;
+padding: 10px;
+font-size: 16px;
+outline: none;
+font-family: inherit;
+}
+.search-close-btn {
+font-size: 20px;
+color: #666;
+margin-left: 10px;
+cursor: pointer;
+padding: 5px;
+display: flex;
+align-items: center;
+}
+
+/* --- Side Menu --- */
+.side-menu { position: fixed; top: 0; right: -280px; width: 280px; height: 100%; background: #fff; z-index: 4000; transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: -2px 0 10px rgba(0,0,0,0.1); padding-top: 60px; }
+.side-menu.active { right: 0; }
+.menu-item { padding: 15px 25px; border-bottom: 1px solid #eee; font-weight: 600; cursor: pointer; display: block; text-decoration: none; color: #333; transition: 0.2s; }
+.menu-item:hover { background: #f9f9f9; color: var(--primary-color); }
+.overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 3500; backdrop-filter: blur(2px); animation: fadeIn 0.3s; }
+
+/* --- Content Styles --- */
+.slider-wrapper { width: 100%; max-width: 1280px; margin: 0 auto; overflow: hidden; position: relative; aspect-ratio: 1280 / 604; background: #eee; }
+.banner-track { display: flex; transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1); width: 100%; height: 100%; }
+.banner-item { min-width: 100%; height: 100%; background-size: cover; background-position: center; }
+
+.cat-nav { background: #fff; border-bottom: 1px solid #eee; white-space: nowrap; overflow-x: auto; padding: 10px; display: flex; gap: 15px; }
+.cat-nav button { border: none; background: none; font-size: 16px; font-weight: 600; cursor: pointer; color: #555; padding-bottom: 5px; position: relative; transition: 0.3s; }
+.cat-nav button.active { color: var(--primary-color); }
+.cat-nav button.active::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 3px; background: var(--primary-color); border-radius: 2px; }
+
+.news-container { padding: 15px; max-width: 800px; margin: 0 auto; min-height: 300px; }
+.news-card { margin-bottom: 25px; border-bottom: 1px solid #eee; padding-bottom: 15px; cursor: pointer; animation: slideInUp 0.5s ease-out backwards; }
+.pin-tag { background: #ff4d4d; color: white; font-size: 10px; padding: 3px 8px; border-radius: 4px; position: absolute; top: 10px; left: 10px; z-index: 10; font-weight: bold; }
+.news-card img { width: 100%; border-radius: 8px; object-fit: cover; aspect-ratio: 16/9; }
+.news-card h2 { font-size: 20px; margin: 12px 0 8px; line-height: 1.4; color: #1a1a1a; font-weight: 700; }
+.news-card p { font-size: 15px; color: #666; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* --- Post View --- */
+#post-view { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #fff; z-index: 3000; overflow-y: auto; box-sizing: border-box; }
+.post-header-nav { padding: 10px 15px; border-bottom: 1px solid #eee; position: sticky; top: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(5px); display: flex; align-items: center; z-index: 10; height: 60px; box-sizing: border-box; }
+.post-body { padding: 20px 15px; padding-bottom: 50px; max-width: 800px; margin: 0 auto; }
+.post-full-img { width: 100%; border-radius: 10px; margin-bottom: 15px; }
+
+/* --- Suggested News --- */
+.suggested-section { margin-top: 30px; border-top: 4px solid #f4f4f4; padding-top: 20px; animation: slideInUp 0.6s ease-out; }
+.suggested-title { font-size: 18px; font-weight: bold; color: var(--primary-color); margin-bottom: 15px; border-left: 4px solid var(--primary-color); padding-left: 10px; }
+.suggested-item { display: flex; gap: 15px; margin-bottom: 15px; cursor: pointer; border-bottom: 1px solid #f0f0f0; padding-bottom: 10px; transition: 0.2s; }
+.suggested-item:active { background: #f9f9f9; transform: scale(0.99); }
+.suggested-item img { width: 100px; height: 70px; object-fit: cover; border-radius: 6px; }
+.suggested-item h3 { margin: 0; font-size: 15px; line-height: 1.4; color: #333; font-weight: 600; }
+
+/* Ad Blocker Overlay */
+.ad-blocker-overlay {
+display: none;
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: rgba(0, 0, 0, 0.8);
+color: white;
+font-family: 'Noto Serif Bengali', serif;
+font-size: 20px;
+text-align: center;
+align-items: center;
+justify-content: center;
+flex-direction: column;
+z-index: 9999;
+}
+.ad-blocker-overlay button {
+background-color: var(--primary-color);
+color: white;
+border: none;
+padding: 10px 20px;
+font-size: 18px;
+border-radius: 5px;
+cursor: pointer;
+margin-top: 20px;
+}
+</style>
+<!-- PWA Manifest Link -->
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="BATN News">
+<link rel="apple-touch-icon" href="https://i.postimg.cc/BZ1c4P1g/20260204-221842.png">
+
+</head>  
+<body>  
+
+<div class="ad-blocker-overlay" id="ad-blocker-overlay">
+    <p>আপনার ফোনে অ্যাড ব্লগার চালু আছে।</p>
+    <p>দয়া করে এটি বন্ধ করুন এবং রিফ্রেশ করুন।</p>
+    <button onclick="location.reload()">রিফ্রেশ করুন</button>
+</div>
+
+<div class="top-header">  
+    <img src="https://i.postimg.cc/BZ1c4P1g/20260204-221842.png" class="logo" onclick="location.reload()">  
+
+    <div class="header-icons">
+        <div class="icon-btn" id="search-trigger-btn" onclick="openSearchPanel()">
+            <svg viewBox="0 0 24 24">
+                <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+            </svg>
+        </div>
+
+        <!-- New PWA Install Button -->
+        <div class="icon-btn" id="pwa-install-btn" style="display:none;" onclick="installPWA()">
+            <svg viewBox="0 0 24 24">
+                <path d="M17 11.5v-11h-10v11h-5l10 10 10-10h-5zm-8 4v-2h6v2h-6z"/>
+            </svg>
+        </div>
+
+        <div class="icon-btn" onclick="toggleMenu(true)">
+            <svg viewBox="0 0 24 24">
+                <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+            </svg>
+        </div>
+    </div>
+</div>  
+
+<div id="search-panel" class="search-panel">
+    <div class="search-box-wrapper">
+        <svg style="width:20px; height:20px; fill:#666; margin-right:8px;" viewBox="0 0 24 24">
+            <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+        </svg>
+        <input type="text" id="newsSearch" class="search-input" placeholder="কি খুঁজতে চান?..." onkeyup="filterNews()">
+        <div class="search-close-btn" onclick="closeSearchPanel()">
+            ✕
+        </div>
+    </div>
+</div>
+
+<div class="overlay" id="overlay" onclick="toggleMenu(false)"></div>  
+<div class="side-menu" id="side-menu">  
+    <div class="menu-item" onclick="location.reload()">হোম</div>  
+    <div class="menu-item" onclick="alert('আমাদের সম্পর্কে শীঘ্রই আসছে')">আমাদের সম্পর্কে</div>  
+    <a href="https://wa.me/8801975139629" class="menu-item" target="_blank">যোগাযোগ</a>  
+    <div class="menu-item" onclick="alert('প্রাইভেসি পলিসি')">প্রাইভেসি পলিসি</div>  
+    <!-- This menu item is now redundant if the header button is used, but kept for consistency if needed -->
+    <div class="menu-item" id="menu-install-pwa" style="display:none;" onclick="installPWA()">ওয়েব অ্যাপ ডাউনলোড করুন</div>
+</div>  
+
+<div id="home-view" class="animate-fade">  
+    <div class="slider-wrapper" id="slider-wrapper">  
+        <div class="banner-track" id="banner-track"></div>  
+    </div>  
+    <div class="cat-nav" id="cat-nav"></div>  
+    <div id="news-container" class="news-container">
+        <div style="text-align:center; padding:20px;">লোড হচ্ছে...</div>
+    </div>  
+</div>  
+
+<div id="post-view">  
+    <div class="post-header-nav">
+        <div onclick="closePost()" style="display:flex; align-items:center; cursor:pointer;">
+            <span style="font-size:24px; margin-right:10px;">←</span>
+            <span style="font-weight:600; font-size:18px;">ফিরে যান</span>
+        </div>
+    </div>
+    <div id="post-content" class="post-body"></div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>  
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>  
+
+<script>  
+    const firebaseConfig = {  
+        apiKey: "AIzaSyARLn-_NsB3_gd6CTAM447Yc-tGeCelaMk",  
+        authDomain: "batn55-10229.firebaseapp.com",  
+        databaseURL: "https://batn55-10229-default-rtdb.firebaseio.com",  
+        projectId: "batn55-10229",  
+        storageBucket: "batn55-10229.firebasestorage.app",  
+        messagingSenderId: "800897310624",  
+        appId: "1:800897310624:web:49fd83cab267b07c290ec5"  
+    };  
+    firebase.initializeApp(firebaseConfig);  
+    const db = firebase.database();  
+
+    let allPosts = []; 
+    let currentCategory = 'All';  
+    let postClickCounter = 0; // Counter for post clicks
+    let lastScrollPos = 0; // To store scroll position
+
+    const AD_REDIRECT_URL_1 = "https://www.highperformanceformat.com/02d0bb552b4fd41a66d2bd329289174b/invoke.js";
+    const AD_REDIRECT_URL_2 = "https://pl28712934.effectivegatecpm.com/99/f4/84/99f48418c0a634668600fdaf92cc4e20.js";
+
+
+    // PWA related variables
+    let deferredPrompt;
+    const pwaInstallBtn = document.getElementById('pwa-install-btn');
+    const menuInstallPWA = document.getElementById('menu-install-pwa');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        // Show both the header button and the menu item when PWA is installable
+        pwaInstallBtn.style.display = 'flex'; 
+        menuInstallPWA.style.display = 'block';
+    });
+
+    // pwaInstallBtn.addEventListener('click', (e) => { // Handled by inline onclick="installPWA()"
+    //     installPWA();
+    // });
+
+    function installPWA() {
+        if (deferredPrompt) {
+            deferredPrompt.prompt();
+            deferredPrompt.userChoice.then((choiceResult) => {
+                if (choiceResult.outcome === 'accepted') {
+                    console.log('User accepted the A2HS prompt');
+                    // Hide the install buttons after successful installation
+                    pwaInstallBtn.style.display = 'none';
+                    menuInstallPWA.style.display = 'none';
+                } else {
+                    console.log('User dismissed the A2HS prompt');
+                }
+                deferredPrompt = null;
+            });
+        }
+    }
+
+    // Register service worker
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('/service-worker.js')
+                .then(registration => {
+                    console.log('Service Worker registered! Scope:', registration.scope);
+                })
+                .catch(err => {
+                    console.log('Service Worker registration failed:', err);
+                });
+        });
+    }
+
+
+    function toggleMenu(open) {  
+        document.getElementById('side-menu').classList.toggle('active', open);  
+        document.getElementById('overlay').style.display = open ? 'block' : 'none';  
+    }  
+
+    // --- Search Logic ---
+    function openSearchPanel() {
+        const panel = document.getElementById('search-panel');
+        const searchBtn = document.getElementById('search-trigger-btn');
+        searchBtn.style.display = 'none';
+        panel.style.display = 'block';
+        panel.classList.remove('anim-up');
+        panel.classList.add('anim-down');
+        document.getElementById('newsSearch').focus();
+    }
+
+    function closeSearchPanel() {
+        const panel = document.getElementById('search-panel');
+        const searchBtn = document.getElementById('search-trigger-btn');
+        panel.classList.remove('anim-down');
+        panel.classList.add('anim-up');
+        document.getElementById('newsSearch').value = ''; 
+        filterNews();
+        setTimeout(() => {
+            panel.style.display = 'none';
+            searchBtn.style.display = 'flex';
+        }, 300);
+    }
+
+    // Banner fetch  
+    db.ref('banners').on('value', snap => {  
+        const track = document.getElementById('banner-track');  
+        track.innerHTML = '';  
+        let banners = [];  
+        snap.forEach(child => { banners.push(child.val()); });  
+        banners.sort((a, b) => (b.pinned === a.pinned) ? 0 : b.pinned ? 1 : -1);  
+        banners.forEach(b => {  
+            track.innerHTML += `<div class="banner-item" style="background-image: url('${b.img}')"></div>`;  
+        });  
+        setupInfiniteSlider(banners.length);  
+    });  
+
+    let currentSlide = 0;  
+    let slideInterval;  
+    function setupInfiniteSlider(count) {  
+        clearInterval(slideInterval);  
+        if(count <= 1) return;  
+        slideInterval = setInterval(() => {  
+            currentSlide++;  
+            if(currentSlide >= count) currentSlide = 0;  
+            const t = document.getElementById('banner-track');  
+            if(t) t.style.transform = `translateX(-${currentSlide * 100}%)`;  
+        }, 5000);  
+    }  
+
+    // Categories fetch  
+    db.ref('settings/categories').on('value', snap => {  
+        const nav = document.getElementById('cat-nav');  
+        nav.innerHTML = `<button id="btn-All" class="active" onclick="loadNews('All', this)">সর্বশেষ</button>`;  
+        (snap.val() || []).forEach(c => {  
+            nav.innerHTML += `<button onclick="loadNews('${c}', this)">${c}</button>`;  
+        });  
+    });  
+
+    // News Loading  
+    function loadNews(cat, btn) {  
+        currentCategory = cat;  
+        if(btn) {  
+            document.querySelectorAll('.cat-nav button').forEach(b => b.classList.remove('active'));  
+            btn.classList.add('active');  
+            toggleMenu(false);  
+        }  
+        db.ref('posts').on('value', snap => {  
+            allPosts = [];  
+            snap.forEach(child => {  
+                let p = child.val();  
+                if(currentCategory === 'All' || p.cat === currentCategory) allPosts.push(p);  
+            });  
+            
+            allPosts.sort((a, b) => {  
+                if (a.pinned !== b.pinned) return b.pinned ? 1 : -1;  
+                return b.time - a.time;  
+            });  
+            
+            displayPosts(allPosts);  
+        });  
+    }  
+
+    function displayPosts(posts) {  
+        const container = document.getElementById('news-container');  
+        container.innerHTML = '';  
+        if(posts.length === 0) {  
+            container.innerHTML = '<p style="text-align:center; color:#999; margin-top:50px;">কোনো খবর পাওয়া যায়নি।</p>';  
+            return;  
+        }  
+        
+        posts.forEach((p, index) => {  
+            const card = document.createElement('div');  
+            card.className = 'news-card';  
+            card.style.animationDelay = `${index * 0.05}s`;
+            card.onclick = () => handlePostClick(p); // Modified to handle clicks with ad logic
+            let pinHtml = p.pinned ? `<div class="pin-tag">📌 পিন করা</div>` : '';  
+            card.innerHTML = `  
+                ${pinHtml}  
+                <img src="${p.img}">  
+                <div style="color:#0081C9; font-weight:bold; font-size:14px; margin-top:8px;">${p.cat}</div>  
+                <h2>${p.title}</h2>  
+                <p>${p.desc}</p>  
+            `;  
+            container.appendChild(card);  
+        });  
+    }  
+
+    function filterNews() {  
+        const query = document.getElementById('newsSearch').value.toLowerCase();  
+        const filtered = allPosts.filter(p => p.title.toLowerCase().includes(query));  
+        displayPosts(filtered);  
+    }  
+
+    // Click handler for related posts
+    window.openRelatedPost = function(index) {
+        if(allPosts[index]) {
+            handlePostClick(allPosts[index]); // Use handlePostClick for related posts too
+        }
+    };
+
+    // --- Back Button & History Handling ---
+    let appHistory = []; // Custom history stack for app states
+    let ignoreNextPopState = false; // Flag to ignore popstate when manually replacing history
+
+    window.addEventListener('popstate', function(event) {
+        if (ignoreNextPopState) {
+            ignoreNextPopState = false;
+            return;
+        }
+
+        const postView = document.getElementById('post-view');
+        const homeView = document.getElementById('home-view');
+        
+        if (appHistory.length > 0) {
+            const prevState = appHistory.pop();
+            if (prevState.page === 'home') {
+                postView.style.display = 'none';
+                homeView.style.display = 'block';
+                window.scrollTo(0, prevState.scrollPos || 0); // Restore scroll position
+            } else if (prevState.page === 'post') {
+                // If we're coming back from a post, show home view
+                postView.style.display = 'none';
+                homeView.style.display = 'block';
+                window.scrollTo(0, prevState.scrollPos || 0); // Restore scroll position
+            }
+            // If prevState was an ad_redirect, the browser's history would have
+            // already taken us back to the page *before* the ad redirect.
+            // Our goal here is to restore the UI state from appHistory.
+        } else {
+            // Default browser back behavior if our custom stack is empty (e.g., app first load)
+            if (postView.style.display === 'block') {
+                postView.style.display = 'none';
+                homeView.style.display = 'block';
+                window.scrollTo(0, 0); 
+            }
+        }
+    });
+
+    function handlePostClick(p) {
+        postClickCounter++;
+        if (postClickCounter % 4 === 0) {
+            // Save current scroll position before leaving the page
+            lastScrollPos = window.scrollY;
+            appHistory.push({ page: 'home', scrollPos: lastScrollPos });
+
+            // This will push the ad URL onto the browser's history stack.
+            // When user presses back, they will return to the page before the ad.
+            // We use location.href to ensure the ad page is fully loaded,
+            // and the app state is saved before navigating away.
+            window.location.href = AD_REDIRECT_URL_1; 
+        } else {
+            openPost(p);
+        }
+    }
+
+    function openPost(p) {  
+        // Save the current state (home view and scroll position) before opening a post
+        lastScrollPos = window.scrollY;
+        appHistory.push({ page: 'home', scrollPos: lastScrollPos });
+
+        // Push a new history state for the post view
+        history.pushState({page: 'post'}, null, '');
+
+        const homeView = document.getElementById('home-view');
+        const postView = document.getElementById('post-view');
+        
+        homeView.style.display = 'none';  
+        postView.style.display = 'block'; 
+        
+        window.scrollTo({ top: 0, behavior: 'auto' }); // Scroll to top for new post
+        postView.scrollTop = 0;
+
+        const contentDiv = document.getElementById('post-content');
+        contentDiv.innerHTML = ''; 
+        
+        // Generate content
+        let contentHtml = `  
+            <div class="animate-fade">
+                <h1 style="font-size:26px; line-height:1.4; margin-bottom:10px;">${p.title}</h1>  
+                <p style="color:#666; font-size:14px; margin-bottom:15px;">
+                    <span style="color:#0081C9; font-weight:bold;">${p.cat}</span> | 
+                    ${new Date(p.time).toLocaleString('bn-BD')}
+                </p>  
+                <img class="post-full-img" src="${p.img}">  
+                <div style="font-size:18px; line-height:1.8; margin-top:20px; white-space:pre-wrap; color:#222;">${p.desc}</div>  
+            </div>
+        `;
+
+        // Suggested News
+        let relatedPostsHtml = `<div class="suggested-section">
+            <div class="suggested-title">আরও পড়ুন</div>`;
+        
+        let count = 0;
+        allPosts.forEach((post, index) => {
+            if(post.title !== p.title && count < 4) { 
+                relatedPostsHtml += `
+                    <div class="suggested-item" onclick="openRelatedPost(${index})">
+                        <img src="${post.img}">
+                        <h3>${post.title}</h3>
+                    </div>
+                `;
+                count++;
+            }
+        });
+        relatedPostsHtml += `</div>`;
+
+        contentDiv.innerHTML = contentHtml + relatedPostsHtml;  
+    }  
+
+    function closePost() {  
+        history.back(); // This will trigger the popstate event
+    }  
+
+    loadNews('All');  
+
+    // --- Ad Blocker Detection ---
+    function checkAdBlocker() {
+        const testAd = document.createElement('div');
+        testAd.innerHTML = '&nbsp;';
+        testAd.className = 'adsbox'; // Common class for ad elements
+        testAd.style.position = 'absolute';
+        testAd.style.top = '-9999px';
+        testAd.style.left = '-9999px';
+        document.body.appendChild(testAd);
+
+        // Allow some time for ad blockers to kick in
+        setTimeout(() => {
+            const isBlocked = testAd.offsetHeight === 0 || testAd.style.display === 'none' || testAd.style.visibility === 'hidden';
+            document.body.removeChild(testAd);
+            if (isBlocked) {
+                document.getElementById('ad-blocker-overlay').style.display = 'flex';
+                // Stop all other scripts/interactions if ad blocker is active
+                document.body.style.overflow = 'hidden'; 
+            } else {
+                // If no ad blocker, proceed with ads
+                insertAdScripts();
+            }
+        }, 100); 
+    }
+
+    function insertAdScripts() {
+        // Ad at the bottom of the page
+        const body = document.body;
+        const adContainer = document.createElement('div');
+        adContainer.id = 'bottom-ad-container';
+        adContainer.style.textAlign = 'center';
+        adContainer.style.padding = '10px';
+        body.appendChild(adContainer);
+
+        const adScript1 = document.createElement('script');
+        adScript1.innerHTML = `
+            atOptions = {
+                'key' : '02d0bb552b4fd41a66d2bd329289174b',
+                'format' : 'iframe',
+                'height' : 60,
+                'width' : 468,
+                'params' : {}
+            };
+        `;
+        adContainer.appendChild(adScript1); // Append to adContainer
+
+        const adScript2 = document.createElement('script');
+        adScript2.src = "https://www.highperformanceformat.com/02d0bb552b4fd41a66d2bd329289174b/invoke.js";
+        adContainer.appendChild(adScript2); // Append to adContainer
+
+        // One-minute interval redirect (only if ad blocker is not detected)
+        setInterval(() => {
+            // Save current app state before redirecting
+            lastScrollPos = window.scrollY;
+            appHistory.push({ page: 'interval_redirect_origin', scrollPos: lastScrollPos });
+            window.location.href = AD_REDIRECT_URL_2;
+        }, 60 * 1000); // 60 seconds
+    }
+
+    // Run ad blocker check on page load
+    window.addEventListener('load', checkAdBlocker);
+
+</script>
+
+<script>
+    // service-worker.js content (for PWA)
+    // This will be handled by the service worker registration in the main script.
+    // For the service worker to actually work, you need to create a `service-worker.js` file
+    // at the root of your domain.
+
+    /*
+    // Example service-worker.js content:
+    const CACHE_NAME = 'batn-news-cache-v1';
+    const urlsToCache = [
+        '/',
+        '/index.html',
+        'https://i.postimg.cc/BZ1c4P1g/20260204-221842.png', // Your logo
+        'https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;700&display=swap',
+        'https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js',
+        'https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js',
+        // Add other critical assets here
+    ];
+
+    self.addEventListener('install', (event) => {
+        event.waitUntil(
+            caches.open(CACHE_NAME)
+                .then(cache => {
+                    return cache.addAll(urlsToCache);
+                })
+        );
+    });
+
+    self.addEventListener('fetch', (event) => {
+        event.respondWith(
+            caches.match(event.request)
+                .then(response => {
+                    return response || fetch(event.request);
+                })
+        );
+    });
+
+    self.addEventListener('activate', (event) => {
+        const cacheWhitelist = [CACHE_NAME];
+        event.waitUntil(
+            caches.keys().then(cacheNames => {
+                return Promise.all(
+                    cacheNames.map(cacheName => {
+                        if (cacheWhitelist.indexOf(cacheName) === -1) {
+                            return caches.delete(cacheName);
+                        }
+                    })
+                );
+            })
+        );
+    });
+    */
+
+    // For the manifest.json file, you'd need to create one at your root as well.
+    /*
+    // Example manifest.json content:
+    {
+      "name": "BATN News",
+      "short_name": "BATN",
+      "start_url": ".",
+      "display": "standalone",
+      "background_color": "#fff",
+      "theme_color": "#0081C9",
+      "icons": [
+        {
+          "src": "https://i.postimg.cc/BZ1c4P1g/20260204-221842.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        },
+        {
+          "src": "https://i.postimg.cc/BZ1c4P1g/20260204-221842.png",
+          "sizes": "512x512",
+          "type": "image/png"
+        }
+      ]
+    }
+    */
+</script>
+
+</body>  
+</html>
